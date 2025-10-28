@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.todo.controllers.MainController"
+            prefHeight="700.0" prefWidth="1000.0"
+            styleClass="root">
+
+    <!-- 顶部工具栏 -->
+    <top>
+        <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <TextField fx:id="searchField" promptText="搜索待办事项..." prefWidth="300"/>
+            <ComboBox fx:id="filterComboBox" prefWidth="150"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="+ 添加待办" onAction="#handleAddButton" styleClass="primary-button"/>
+        </HBox>
+    </top>
+
+    <!-- 主内容区域 -->
+    <center>
+        <HBox spacing="0" HBox.hgrow="ALWAYS">
+            <!-- 左侧分类面板 -->
+            <VBox styleClass="category-panel" prefWidth="200" minWidth="200" maxWidth="200">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Label text="筛选" styleClass="panel-title"/>
+                <ListView fx:id="categoryListView" VBox.vgrow="ALWAYS"/>
+                
+                <!-- 导出按钮 -->
+                <Button fx:id="exportButton" text="↓ 导出" onAction="#handleExport" 
+                        styleClass="export-button" prefWidth="180" prefHeight="25">
+                    <VBox.margin>
+                        <Insets top="5" right="0" bottom="5" left="0"/>
+                    </VBox.margin>
+                </Button>
+            </VBox>
+
+            <!-- 中间待办列表 -->
+            <VBox HBox.hgrow="ALWAYS" styleClass="main-content">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                
+                <!-- 单列表视图（全部、今天、本周使用） -->
+                <ListView fx:id="todoListView" VBox.vgrow="ALWAYS"/>
+                
+                <!-- 已完成分组视图 -->
+                <ScrollPane fx:id="completedScrollPane" VBox.vgrow="ALWAYS" 
+                           managed="false" visible="false" fitToWidth="true">
+                    <VBox fx:id="completedGroupsContainer" spacing="5"/>
+                </ScrollPane>
+            </VBox>
+
+            <!-- 右侧详情编辑面板 - 固定宽度 -->
+            <VBox fx:id="detailPanel" styleClass="detail-panel" 
+                  prefWidth="320" minWidth="320" maxWidth="320">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <Label text="待办详情" styleClass="panel-title"/>
+                <Separator/>
+                
+                <VBox spacing="15" VBox.vgrow="ALWAYS">
+                    <VBox spacing="5">
+                        <Label text="标题 *" styleClass="field-label"/>
+                        <TextField fx:id="titleField" promptText="输入标题"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="描述" styleClass="field-label"/>
+                        <TextArea fx:id="descriptionArea" promptText="输入描述..." 
+                                  prefHeight="100" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="截止日期" styleClass="field-label"/>
+                        <DatePicker fx:id="dueDatePicker" prefWidth="260"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="优先级" styleClass="field-label"/>
+                        <ComboBox fx:id="priorityComboBox" prefWidth="260"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="图片附件（可选）" styleClass="field-label"/>
+                        <HBox spacing="5">
+                            <Button fx:id="selectImageButton" text="选择图片" styleClass="secondary-button" prefWidth="80"/>
+                            <Button fx:id="pasteImageButton" text="粘贴图片" styleClass="secondary-button" prefWidth="80"/>
+                            <Button fx:id="viewImageButton" text="查看" styleClass="secondary-button" prefWidth="50"/>
+                        </HBox>
+                        <Label fx:id="imagePathLabel" text="" styleClass="image-path-label" wrapText="true"/>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <HBox spacing="10">
+                        <Button fx:id="saveButton" text="保存" styleClass="primary-button" 
+                                prefWidth="120" HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="cancelButton" text="取消" styleClass="secondary-button" 
+                                prefWidth="120" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
+

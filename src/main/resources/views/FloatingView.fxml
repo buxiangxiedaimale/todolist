@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.todo.controllers.FloatingController"
+           prefHeight="175.0" prefWidth="140.0"
+           minHeight="175.0" minWidth="140.0"
+           maxHeight="175.0" maxWidth="140.0"
+           style="-fx-background-color: transparent;">
+    
+    <VBox styleClass="floating-window" spacing="4" prefWidth="140.0" prefHeight="175.0">
+        <padding>
+            <Insets top="8" right="8" bottom="8" left="8"/>
+        </padding>
+
+        <HBox spacing="4" alignment="CENTER_LEFT">
+            <Label fx:id="titleLabel" text="📌 今日" styleClass="floating-title" HBox.hgrow="ALWAYS"/>
+            <Label text="⋮⋮" style="-fx-text-fill: #999; -fx-font-size: 12px; -fx-cursor: hand;" 
+                   onMousePressed="#handleDrag"/>
+        </HBox>
+        
+        <Separator style="-fx-padding: 0;"/>
+        
+        <ListView fx:id="floatingListView" VBox.vgrow="ALWAYS" styleClass="floating-list"/>
+    </VBox>
+
+</StackPane>
+
