@@ -5,16 +5,20 @@ echo    打包 Todo 应用为可执行 JAR
 echo ========================================
 echo.
 
-echo [1] 检查Maven...
+echo [1] 配置Maven路径...
+set "MAVEN_HOME=D:\dev_tool\apache-maven-3.8.9"
+set "PATH=%MAVEN_HOME%\bin;%PATH%"
+
+echo 检查Maven...
 where mvn >nul 2>&1
 if errorlevel 1 (
     echo [错误] 未找到Maven！
-    echo 请确保Maven已安装并添加到系统PATH
-    echo 或者设置MAVEN_HOME环境变量
+    echo Maven路径: %MAVEN_HOME%
+    echo 请检查Maven是否正确安装
     pause
     exit /b 1
 )
-echo ✓ Maven已找到
+echo ✓ Maven已找到: %MAVEN_HOME%
 
 echo.
 echo [2] 清理旧的构建...

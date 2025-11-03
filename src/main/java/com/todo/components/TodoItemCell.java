@@ -180,11 +180,11 @@ public class TodoItemCell extends ListCell<TodoItem> {
 
             // 更新截止日期
             if (item.getDueDate() != null) {
-                String dateText = DateUtils.getRelativeDateString(item.getDueDate());
+                String dateText = DateUtils.getRelativeDateString(item.getDueDate(), item.isCompleted());
                 dueDateLabel.setText("📅 " + dateText);
                 dueDateLabel.setVisible(true);
                 
-                // 逾期标红
+                // 逾期标红（仅未完成任务）
                 if (DateUtils.isOverdue(item.getDueDate()) && !item.isCompleted()) {
                     dueDateLabel.setStyle("-fx-text-fill: #F44336;");
                 } else {

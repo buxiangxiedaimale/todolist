@@ -15,6 +15,10 @@ public class DateUtils {
     }
 
     public static String getRelativeDateString(LocalDate date) {
+        return getRelativeDateString(date, false);
+    }
+    
+    public static String getRelativeDateString(LocalDate date, boolean isCompleted) {
         if (date == null) {
             return "无截止日期";
         }
@@ -31,7 +35,12 @@ public class DateUtils {
         } else if (daysBetween > 1 && daysBetween <= 7) {
             return daysBetween + "天后";
         } else if (daysBetween < -1) {
-            return "逾期" + Math.abs(daysBetween) + "天";
+            // 如果已完成，不显示"逾期"，直接显示日期
+            if (isCompleted) {
+                return formatDate(date);
+            } else {
+                return "逾期" + Math.abs(daysBetween) + "天";
+            }
         } else {
             return formatDate(date);
         }

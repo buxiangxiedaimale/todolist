@@ -35,6 +35,7 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -530,6 +531,13 @@ public class MainController {
                               (item.getDescription() != null && item.getDescription().toLowerCase().contains(searchText)))
                 .toList();
         }
+
+        // 排序：截止日期靠前的在上面，日期相同时优先级高的在前
+        sourceList = sourceList.stream()
+            .sorted(Comparator
+                .comparing((TodoItem item) -> item.getDueDate() == null ? LocalDate.MAX : item.getDueDate())
+                .thenComparing(item -> item.getPriority().ordinal()))
+            .toList();
 
         filteredItems.addAll(sourceList);
     }

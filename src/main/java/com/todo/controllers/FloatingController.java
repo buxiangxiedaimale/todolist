@@ -116,7 +116,7 @@ public class FloatingController {
                     }
 
                     if (item.getDueDate() != null) {
-                        dateLabel.setText("📅 " + DateUtils.getRelativeDateString(item.getDueDate()));
+                        dateLabel.setText("📅 " + DateUtils.getRelativeDateString(item.getDueDate(), item.isCompleted()));
                         dateLabel.setVisible(true);
                     } else {
                         dateLabel.setVisible(false);
